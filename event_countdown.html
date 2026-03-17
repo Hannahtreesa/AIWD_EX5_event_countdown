@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Countdown Timer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .countdown-container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        .timer span {
+            padding: 0.5rem;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            margin: 0 0.2rem;
+        }
+        .closed-message {
+            font-size: 2rem;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-container">
+        <h1>Event Countdown</h1>
+        <div id="countdown" class="timer">
+            <span id="days">00</span>d
+            <span id="hours">00</span>h
+            <span id="minutes">00</span>m
+            <span id="seconds">00</span>s
+        </div>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // --- SET YOUR FUTURE EVENT DATE HERE (YYYY, MM-1, DD, HH, MM, SS) ---
+        // Example: March 17, 2026, 10:30:00
+        const targetDate = new Date(2026, 6, 1, 0, 0, 0); // Month is 0-indexed: 2 = March
+
+        // Get references to DOM elements
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownEl = document.getElementById('countdown');
+        const messageEl = document.getElementById('message');
+
+        // Function to update the countdown
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const target = targetDate.getTime();
+            const difference = target - now;
+
+            // If the event date has passed
+            if (difference <= 0) {
+                clearInterval(interval);
+                countdownEl.style.display = 'none';
+                messageEl.innerHTML = '<div class="closed-message">Registration Closed</div>';
+                return;
+            }
+
+            // Calculate days, hours, minutes, seconds
+            const seconds = Math.floor((difference / 1000) % 60);
+            const minutes = Math.floor((difference / 1000 / 60) % 60);
+            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+            // Update the DOM with leading zeros
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Initial call to display immediately
+        updateCountdown();
+
+        // Update every second using setInterval
+        const interval = setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
